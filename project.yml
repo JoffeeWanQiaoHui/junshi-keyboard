@@ -1,0 +1,49 @@
+name: JunshiKey
+options:
+  bundleIdPrefix: com.junshi.key
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: ""
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  JunshiApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Code
+      - path: Shared
+      - path: App/www
+        buildPhase: resources
+        type: folder
+    dependencies:
+      - target: JunshiKeyBoard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.junshi.key.app
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+
+  JunshiKeyBoard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard/Code
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.junshi.key.board
+        INFOPLIST_FILE: Keyboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Keyboard/Keyboard.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
