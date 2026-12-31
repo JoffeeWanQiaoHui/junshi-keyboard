@@ -2,7 +2,7 @@ name: JunshiKey
 options:
   bundleIdPrefix: com.junshi.key
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "16.0"
   createIntermediateGroups: true
 
 settings:
